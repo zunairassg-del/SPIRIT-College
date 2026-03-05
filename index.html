@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spirit College - Excellence in Education</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #0f2b5c;
+            --secondary-blue: #1e40af;
+            --accent-gold: #d97706;
+            --accent-gold-light: #fbbf24;
+            --white: #ffffff;
+            --bg-light: #f8fafc;
+            --text-dark: #1e293b;
+            --text-gray: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg-light); color: var(--text-dark); overflow-x: hidden; }
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.2rem 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: transparent;
+        }
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            padding: 0.6rem 0;
+        }
+        .navbar.scrolled .nav-link { color: var(--text-dark); text-shadow: none; }
+        .navbar.scrolled .nav-link:hover { color: var(--primary-blue); }
+        .navbar.scrolled .logo-text { color: var(--primary-blue); text-shadow: none; }
+        .navbar.scrolled .logo-icon { background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue)); }
+
+        .nav-container { max-width: 1300px; margin: 0 auto; padding: 0 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .logo-box { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .logo-icon { width: 42px; height: 42px; background: rgba(255,255,255,0.2); border-radius: 8px; display: flex; align-items: center; justify-content: center; transition: all 0.4s; backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.3); }
+        .logo-text { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: white; transition: color 0.3s; text-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+
+        .nav-links { display: flex; align-items: center; gap: 2rem; }
+        .nav-link { font-weight: 500; color: white; text-decoration: none; font-size: 0.95rem; transition: color 0.2s; text-shadow: 0 1px 3px rgba(0,0,0,0.2); position: relative; }
+        .nav-link::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--accent-gold); transition: width 0.3s; }
+        .nav-link:hover::after { width: 100%; }
+        
+        .btn-apply {
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+            color: var(--text-dark);
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(217, 119, 6, 0.3);
+        }
+        .btn-apply:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(217, 119, 6, 0.4); }
+
+        .mobile-btn { display: none; flex-direction: column; gap: 6px; cursor: pointer; z-index: 1001; }
+        .mobile-btn span { width: 26px; height: 2px; background: white; transition: all 0.3s; }
+        .navbar.scrolled .mobile-btn span { background: var(--text-dark); }
+
+        /* ========================================= */
+        /* HERO SECTION - ENHANCED ANIMATIONS */
+        /* ========================================= */
+        .hero {
+            height: 100vh;
+            min-height: 700px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: var(--primary-blue);
+        }
+        
+        /* 1. Ken Burns Slideshow Background */
+        .slideshow-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+        
+        .slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            background-size: cover;
+            background-position: center;
+            /* Ken Burns Animation */
+            transform: scale(1);
+            animation: zoomOut 8s linear forwards;
+        }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        /* Zoom out effect for active slide */
+        @keyframes zoomOut {
+            from { transform: scale(1.1); }
+            to { transform: scale(1); }
+        }
+
+        /* Gradient Overlay */
+        .slide::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(15, 43, 92, 0.9) 0%, rgba(30, 64, 175, 0.6) 50%, rgba(217, 119, 6, 0.2) 100%);
+        }
+
+        /* 2. Floating Decorative Shapes */
+        .hero-shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            z-index: 1;
+            opacity: 0.5;
+            animation: float 10s infinite ease-in-out;
+        }
+        .shape-1 { width: 400px; height: 400px; background: var(--secondary-blue); top: -100px; left: -100px; }
+        .shape-2 { width: 300px; height: 300px; background: var(--accent-gold); bottom: -50px; right: -50px; animation-delay: -5s; }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(30px, 30px); }
+        }
+
+        /* 3. Glassmorphism Content Card */
+        .hero-content-wrapper {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 0 2rem;
+            max-width: 900px;
+            perspective: 1000px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 3.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+            /* Entry Animation */
+            opacity: 0;
+            transform: translateY(40px) scale(0.95);
+            animation: cardEntry 1s ease-out 0.3s forwards;
+        }
+
+        @keyframes cardEntry {
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            color: var(--accent-gold-light);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            /* Animation */
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideUp 0.6s ease-out 0.6s forwards;
+        }
+
+        /* 4. Staggered Text Animation */
+        .hero-title { 
+            color: white; 
+            margin-bottom: 1.5rem; 
+            line-height: 1.1; 
+            text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .title-line {
+            display: block;
+            opacity: 0;
+            transform: translateY(40px);
+            animation: slideUp 0.8s ease-out forwards;
+        }
+
+        .line-1 { font-size: 1.5rem; font-weight: 400; font-family: 'Inter', sans-serif; letter-spacing: 1px; animation-delay: 0.8s; }
+        .line-2 { font-size: 4.5rem; font-weight: 800; color: white; animation-delay: 1s; }
+        .line-2 span { color: var(--accent-gold-light); }
+
+        @keyframes slideUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-sub {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+            font-weight: 300;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0;
+            animation: slideUp 0.8s ease-out 1.2s forwards;
+        }
+        
+        .btn-group {
+            opacity: 0;
+            animation: slideUp 0.8s ease-out 1.4s forwards;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .btn { display: inline-block; padding: 1rem 2.5rem; border-radius: 50px; text-decoration: none; font-weight: 600; transition: all 0.3s; font-family: 'Inter', sans-serif; border: none; cursor: pointer; }
+        .btn-primary { background: var(--accent-gold); color: var(--primary-blue); box-shadow: 0 5px 20px rgba(217, 119, 6, 0.4); }
+        .btn-outline { border: 2px solid white; color: white; background: transparent; }
+        .btn-primary:hover { background: white; transform: translateY(-3px); color: var(--primary-blue); }
+        .btn-outline:hover { background: white; color: var(--primary-blue); }
+
+        /* 5. Dots Indicator */
+        .dots-container {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            gap: 12px;
+            background: rgba(255,255,255,0.1);
+            padding: 10px 20px;
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .dot.active {
+            background: white;
+            width: 30px;
+            border-radius: 10px;
+        }
+
+        /* 6. Scroll Down Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: fadeInUp 1s ease-out 2s forwards;
+            opacity: 0;
+        }
+        .mouse {
+            width: 25px;
+            height: 40px;
+            border: 2px solid rgba(255,255,255,0.5);
+            border-radius: 20px;
+            position: relative;
+        }
+        .mouse::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 8px;
+            background: white;
+            border-radius: 4px;
+            animation: scrollAnim 1.5s infinite;
+        }
+        @keyframes scrollAnim {
+            0% { opacity: 1; top: 8px; }
+            100% { opacity: 0; top: 20px; }
+        }
+        @keyframes fadeInUp {
+            to { opacity: 1; }
+        }
+
+        /* Responsive for Hero */
+        @media (max-width: 768px) {
+            .glass-card { padding: 2rem; }
+            .line-1 { font-size: 1.2rem; }
+            .line-2 { font-size: 2.8rem; }
+            .hero-sub { font-size: 1rem; }
+            .nav-links { display: none; }
+            .mobile-btn { display: flex; }
+        }
+
+        /* --- COMMON SECTION STYLES (Same as before) --- */
+        .section { padding: 6rem 0; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .section-title { font-size: 2.8rem; color: var(--primary-blue); margin-bottom: 0.5rem; position: relative; display: inline-block; padding-bottom: 15px; }
+        .section-title::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 70px; height: 4px; background: var(--accent-gold); border-radius: 2px; }
+        .section-desc { color: var(--text-gray); max-width: 600px; margin: 1rem auto 0; font-size: 1.1rem; }
+
+        /* About */
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+        .about-img img { width: 100%; height: 550px; object-fit: cover; border-radius: 12px; box-shadow: 0 30px 60px rgba(0,0,0,0.15); }
+        .about-text h3 { color: var(--accent-gold); font-family: 'Inter', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; margin-bottom: 0.75rem; }
+        .about-text p { margin-bottom: 1.5rem; color: var(--text-gray); line-height: 1.9; font-size: 1.05rem; }
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
+        .stat-box { background: white; padding: 1.5rem; border-radius: 12px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.03); border-bottom: 4px solid var(--primary-blue); }
+        .stat-num { font-family: 'Playfair Display', serif; font-size: 2.8rem; color: var(--primary-blue); font-weight: 700; }
+        .stat-label { color: var(--text-gray); font-size: 0.9rem; margin-top: 0.25rem; font-weight: 500; }
+
+        /* Programs */
+        .programs-section { background: white; }
+        .programs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
+        .program-card { background: var(--bg-light); border-radius: 12px; overflow: hidden; transition: all 0.3s; }
+        .program-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); border-color: var(--accent-gold); }
+        .program-card img { width: 100%; height: 220px; object-fit: cover; }
+        .program-body { padding: 1.75rem; }
+        .program-badge { background: rgba(30, 64, 175, 0.1); color: var(--secondary-blue); padding: 0.3rem 0.8rem; border-radius: 6px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; }
+        .program-title { font-size: 1.35rem; margin: 1rem 0 0.5rem; color: var(--primary-blue); }
+
+        /* Faculty */
+        .faculty-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+        .faculty-card { background: white; border-radius: 12px; padding: 2rem; text-align: center; border: 1px solid var(--border-color); transition: all 0.3s; }
+        .faculty-card:hover { border-color: transparent; box-shadow: 0 15px 40px rgba(0,0,0,0.08); transform: translateY(-5px); }
+        .faculty-img { width: 130px; height: 130px; border-radius: 50%; object-fit: cover; margin-bottom: 1.5rem; border: 4px solid var(--bg-light); }
+        .faculty-name { font-size: 1.3rem; color: var(--text-dark); margin-bottom: 0.25rem; }
+        .faculty-role { color: var(--accent-gold); font-weight: 600; font-size: 0.95rem; margin-bottom: 0.5rem; }
+
+        /* Facilities */
+        .facilities-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+        .facility-card { background: white; padding: 2rem; border-radius: 12px; display: flex; gap: 1.25rem; align-items: flex-start; border-left: 4px solid var(--primary-blue); box-shadow: 0 5px 20px rgba(0,0,0,0.03); transition: all 0.3s; }
+        .facility-card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+        .facility-icon { width: 55px; height: 55px; background: var(--bg-light); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--primary-blue); flex-shrink: 0; }
+        .facility-title { font-size: 1.15rem; margin-bottom: 0.5rem; color: var(--text-dark); font-family: 'Playfair Display', serif; font-weight: 700; }
+
+        /* Campus */
+        .campus-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+        .gallery-item { position: relative; height: 280px; border-radius: 12px; overflow: hidden; cursor: pointer; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(15, 43, 92, 0.8), transparent); display: flex; align-items: flex-end; padding: 1.5rem; opacity: 0.8; transition: opacity 0.3s; }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-text { color: white; font-weight: 600; font-size: 1.2rem; font-family: 'Playfair Display', serif; }
+
+        /* Contact */
+        .contact-section { background: var(--primary-blue); position: relative; overflow: hidden; }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; position: relative; z-index: 1; }
+        .c-item { display: flex; gap: 1.25rem; margin-bottom: 2rem; align-items: center; }
+        .c-icon { width: 50px; height: 50px; background: rgba(255,255,255,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--accent-gold-light); flex-shrink: 0; }
+        .c-text h4 { color: white; font-weight: 600; font-size: 1.1rem; margin-bottom: 0.25rem; }
+        .c-text p { color: rgba(255,255,255,0.7); font-size: 0.95rem; }
+        .form-card { background: white; padding: 3rem; border-radius: 16px; box-shadow: 0 25px 50px rgba(0,0,0,0.2); }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-label { display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.9rem; color: var(--text-dark); }
+        .form-input { width: 100%; padding: 0.9rem 1.25rem; border: 2px solid var(--border-color); border-radius: 8px; font-size: 1rem; transition: all 0.3s; font-family: 'Inter', sans-serif; background: var(--bg-light); }
+        .form-input:focus { outline: none; border-color: var(--primary-blue); background: white; }
+        .btn-submit { width: 100%; padding: 1.1rem; background: var(--primary-blue); color: white; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; transition: all 0.3s; }
+        .btn-submit:hover { background: var(--secondary-blue); transform: translateY(-2px); }
+        .success-msg { display: none; margin-top: 1rem; padding: 1rem; background: #dcfce7; color: #166534; border-radius: 8px; text-align: center; font-weight: 600; }
+
+        /* Footer */
+        .footer { background: var(--text-dark); color: rgba(255,255,255,0.7); padding: 5rem 0 2rem; }
+        .footer-title { color: white; font-weight: 600; margin-bottom: 1.5rem; }
+        .footer-links li { list-style: none; margin-bottom: 0.85rem; }
+        .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; transition: color 0.3s; }
+        .footer-links a:hover { color: var(--accent-gold-light); }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem; text-align: center; margin-top: 3rem; }
+
+        /* Mobile Menu */
+        .mobile-menu { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: var(--primary-blue); z-index: 999; flex-direction: column; justify-content: center; align-items: center; gap: 2rem; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+        .mobile-menu.active { opacity: 1; pointer-events: all; }
+        .mobile-menu a { font-size: 1.5rem; color: white; text-decoration: none; font-weight: 600; }
+
+        @media (max-width: 768px) {
+            .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+            .stats-grid, .campus-gallery { grid-template-columns: 1fr; }
+        }
+
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo-box">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                </div>
+                <span class="logo-text">Spirit College</span>
+            </a>
+            <div class="nav-links">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#programs" class="nav-link">Programs</a>
+                <a href="#faculty" class="nav-link">Faculty</a>
+                <a href="#facility" class="nav-link">Facility</a>
+                <a href="#campus" class="nav-link">Campus</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <a href="#apply" class="btn-apply">Online Apply</a>
+            </div>
+            <div class="mobile-btn" id="mobileBtn">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#home" onclick="closeMenu()">Home</a>
+        <a href="#about" onclick="closeMenu()">About</a>
+        <a href="#programs" onclick="closeMenu()">Programs</a>
+        <a href="#faculty" onclick="closeMenu()">Faculty</a>
+        <a href="#facility" onclick="closeMenu()">Facility</a>
+        <a href="#campus" onclick="closeMenu()">Campus</a>
+        <a href="#contact" onclick="closeMenu()">Contact</a>
+        <a href="#apply" onclick="closeMenu()" class="btn-apply">Online Apply</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="slideshow-bg">
+            <!-- High Quality Background Images -->
+            <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1562774053-701939374585?w=1920&q=80');"></div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1920&q=80');"></div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=1920&q=80');"></div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=1920&q=80');"></div>
+        </div>
+        
+        <!-- Decorative Shapes -->
+        <div class="hero-shape shape-1"></div>
+        <div class="hero-shape shape-2"></div>
+
+        <div class="hero-content-wrapper">
+            <div class="glass-card">
+                <span class="hero-badge">Admissions Open 2024-25</span>
+                <h1 class="hero-title">
+                    <span class="title-line line-1">Welcome to</span>
+                    <span class="title-line line-2">Spirit <span>College</span></span>
+                </h1>
+                <p class="hero-sub">Empowering Minds, Shaping Futures. Join a community dedicated to excellence in education, innovation, and character building.</p>
+                <div class="btn-group">
+                    <a href="#programs" class="btn btn-primary">Explore Programs</a>
+                    <a href="#about" class="btn btn-outline">Learn More</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <div class="mouse"></div>
+            <span>Scroll Down</span>
+        </div>
+
+        <div class="dots-container">
+            <div class="dot active" data-index="0"></div>
+            <div class="dot" data-index="1"></div>
+            <div class="dot" data-index="2"></div>
+            <div class="dot" data-index="3"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-img reveal">
+                    <img src="https://images.unsplash.com/photo-1606761568499-6d2451b23c66?w=800&q=80" alt="Campus Building">
+                </div>
+                <div class="about-text reveal">
+                    <h3>About Us</h3>
+                    <h2 class="section-title" style="padding-bottom: 10px; margin-bottom: 1.5rem; text-align: left;">Shaping Leaders Since 1985</h2>
+                    <p>Spirit College stands as a beacon of academic excellence. For over three decades, we have nurtured minds and built characters, combining rigorous academics with practical skills to prepare students for the challenges of the modern world.</p>
+                    <p>Our distinguished faculty and state-of-the-art facilities create an environment where innovation thrives and students transform into industry leaders.</p>
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <div class="stat-num">35+</div>
+                            <div class="stat-label">Years History</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-num">15K+</div>
+                            <div class="stat-label">Alumni</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-num">98%</div>
+                            <div class="stat-label">Placements</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section class="section programs-section" id="programs">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 class="section-title">Our Programs</h2>
+                <p class="section-desc">Industry-aligned courses designed to equip you with the skills needed for a successful career.</p>
+            </div>
+            <div class="programs-grid">
+                <div class="program-card reveal">
+                    <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&q=80" alt="CS">
+                    <div class="program-body">
+                        <span class="program-badge">Undergraduate</span>
+                        <h3 class="program-title">Computer Science</h3>
+                        <p style="color: var(--text-gray); font-size: 0.95rem; line-height: 1.6;">Master AI, software development, and cybersecurity with hands-on projects.</p>
+                    </div>
+                </div>
+                <div class="program-card reveal">
+                    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&q=80" alt="Business">
+                    <div class="program-body">
+                        <span class="program-badge">Undergraduate</span>
+                        <h3 class="program-title">Business Administration</h3>
+                        <p style="color: var(--text-gray); font-size: 0.95rem; line-height: 1.6;">Develop leadership skills through real-world case studies and internships.</p>
+                    </div>
+                </div>
+                <div class="program-card reveal">
+                    <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?w=600&q=80" alt="Biotech">
+                    <div class="program-body">
+                        <span class="program-badge">Undergraduate</span>
+                        <h3 class="program-title">Biotechnology</h3>
+                        <p style="color: var(--text-gray); font-size: 0.95rem; line-height: 1.6;">Explore life sciences with advanced laboratory facilities.</p>
+                    </div>
+                </div>
+                <div class="program-card reveal">
+                    <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=600&q=80" alt="Architecture">
+                    <div class="program-body">
+                        <span class="program-badge">Undergraduate</span>
+                        <h3 class="program-title">Architecture</h3>
+                        <p style="color: var(--text-gray); font-size: 0.95rem; line-height: 1.6;">Design sustainable urban landscapes with innovative principles.</p>
+                    </div>
+                </div>
+                <div class="program-card reveal">
+                    <img src="https://images.unsplash.com/photo-1551076805-e1869033e561?w=600&q=80" alt="Medical">
+                    <div class="program-body">
+                        <span class="program-badge">Professional</span>
+                        <h3 class="program-title">Medical Sciences</h3>
+                        <p style="color: var(--text-gray); font-size: 0.95rem; line-height: 1.6;">Train with renowned physicians in affiliated hospitals.</p>
+                    </div>
+                </div>
+                <div class="program-card reveal">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=80" alt="Data">
+                    <div class="program-body">
+                        <span class="program-badge">Postgraduate</span>
+                        <h3 class="program-title">Data Science</h3>
+                        <p style="color: var(--text-gray); font-size: 0.95rem; line-height: 1.6;">Harness big data with advanced statistical modeling.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Faculty Section -->
+    <section class="section" id="faculty">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 class="section-title">Our Faculty</h2>
+                <p class="section-desc">Meet our distinguished educators and industry experts.</p>
+            </div>
+            <div class="faculty-grid">
+                <div class="faculty-card reveal">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=300&q=80" alt="Faculty" class="faculty-img">
+                    <h3 class="faculty-name">Dr. Robert Mitchell</h3>
+                    <p class="faculty-role">Principal & Dean</p>
+                    <p style="color: var(--text-gray); font-size: 0.9rem;">Ph.D. from MIT, 25+ years experience</p>
+                </div>
+                <div class="faculty-card reveal">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&q=80" alt="Faculty" class="faculty-img">
+                    <h3 class="faculty-name">Dr. Sarah Chen</h3>
+                    <p class="faculty-role">Head of Computer Science</p>
+                    <p style="color: var(--text-gray); font-size: 0.9rem;">Former Google AI Researcher</p>
+                </div>
+                <div class="faculty-card reveal">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&q=80" alt="Faculty" class="faculty-img">
+                    <h3 class="faculty-name">Prof. James Wilson</h3>
+                    <p class="faculty-role">Head of Business Studies</p>
+                    <p style="color: var(--text-gray); font-size: 0.9rem;">Ex-CEO, Harvard Alumni</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facility Section -->
+    <section class="section" id="facility" style="background: white;">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 class="section-title">World-Class Facilities</h2>
+                <p class="section-desc">Everything you need for a complete educational experience.</p>
+            </div>
+            <div class="facilities-grid">
+                <div class="facility-card reveal">
+                    <div class="facility-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="facility-title">Central Library</h3>
+                        <p style="color: var(--text-gray); font-size: 0.95rem; line-height: 1.5;">100,000+ books and digital resources available 24/7.</p>
+                    </div>
+                </div>
+                <div class="facility-card reveal">
+                    <div class="facility-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="facility-title">Computer Labs</h3>
+                        <p style="color: var(--text-gray); font-size: 0.95rem; line-height: 1.5;">500+ high-performance workstations with latest software.</p>
+                    </div>
+                </div>
+                <div class="facility-card reveal">
+                    <div class="facility-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="facility-title">Sports Complex</h3>
+                        <p style="color: var(--text-gray); font-size: 0.95rem; line-height: 1.5;">Olympic-standard stadium, pool, and fitness center.</p>
+                    </div>
+                </div>
+                <div class="facility-card reveal">
+                    <div class="facility-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="facility-title">Hostel</h3>
+                        <p style="color: var(--text-gray); font-size: 0.95rem; line-height: 1.5;">Modern AC rooms with 24/7 security and Wi-Fi.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Campus Section -->
+    <section class="section" id="campus">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 class="section-title">Campus Life</h2>
+                <p class="section-desc">A glimpse into our vibrant campus environment.</p>
+            </div>
+            <div class="campus-gallery reveal">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1592280771190-3e2e4d571952?w=600&q=80" alt="Campus">
+                    <div class="gallery-overlay"><span class="gallery-text">Main Building</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=600&q=80" alt="Graduation">
+                    <div class="gallery-overlay"><span class="gallery-text">Graduation Day</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=600&q=80" alt="Sports">
+                    <div class="gallery-overlay"><span class="gallery-text">Sports Events</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=600&q=80" alt="Students">
+                    <div class="gallery-overlay"><span class="gallery-text">Student Life</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?w=600&q=80" alt="Library">
+                    <div class="gallery-overlay"><span class="gallery-text">Library</span></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600&q=80" alt="Classroom">
+                    <div class="gallery-overlay"><span class="gallery-text">Modern Classrooms</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Apply Section -->
+    <section class="section contact-section" id="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info reveal">
+                    <h2 style="font-size: 2.8rem; margin-bottom: 1.5rem; font-family: 'Playfair Display', serif; color: white;">Contact Us</h2>
+                    <p style="opacity: 0.8; line-height: 1.8; font-size: 1.1rem; color: rgba(255,255,255,0.8);">Have questions? We are here to help. Reach out to us through any of the channels below.</p>
+                    
+                    <div class="contact-details">
+                        <div class="c-item">
+                            <div class="c-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+                            <div class="c-text">
+                                <h4>Address</h4>
+                                <p>123 Education Blvd, Knowledge City, KA 560001</p>
+                            </div>
+                        </div>
+                        <div class="c-item">
+                            <div class="c-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+                            <div class="c-text">
+                                <h4>Phone</h4>
+                                <p>+91 98765 43210</p>
+                            </div>
+                        </div>
+                        <div class="c-item">
+                            <div class="c-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+                            <div class="c-text">
+                                <h4>Email</h4>
+                                <p>admissions@spiritcollege.edu</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-card reveal" id="apply">
+                    <h3 style="text-align: center; color: var(--primary-blue); margin-bottom: 2rem; font-size: 1.75rem;">Online Application</h3>
+                    <form id="regForm">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
+                            <div class="form-group">
+                                <label class="form-label">First Name *</label>
+                                <input type="text" class="form-input" placeholder="John" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Last Name *</label>
+                                <input type="text" class="form-input" placeholder="Doe" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email *</label>
+                            <input type="email" class="form-input" placeholder="john@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone *</label>
+                            <input type="tel" class="form-input" placeholder="+91 98765 43210" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Program Interested *</label>
+                            <select class="form-input" required>
+                                <option value="">Select Program</option>
+                                <option>Computer Science</option>
+                                <option>Business Administration</option>
+                                <option>Biotechnology</option>
+                                <option>Architecture</option>
+                                <option>Medical Sciences</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-submit">Submit Application</button>
+                        <div class="success-msg" id="msg">Application submitted successfully! We will contact you shortly.</div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 3rem; margin-bottom: 2rem;">
+                <div>
+                    <h3 style="color: white; font-family: 'Playfair Display', serif; font-size: 1.6rem; margin-bottom: 1rem;">Spirit College</h3>
+                    <p style="font-size: 0.95rem; line-height: 1.8; color: rgba(255,255,255,0.6);">Empowering minds and shaping futures. For over three decades, we have been at the forefront of educational excellence.</p>
+                </div>
+                <div>
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#programs">Programs</a></li>
+                        <li><a href="#facility">Facilities</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Student Portal</a></li>
+                        <li><a href="#">Library</a></li>
+                        <li><a href="#">Alumni</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Connect</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">LinkedIn</a></li>
+                        <li><a href="#">Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>2024 Spirit College. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar Scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) navbar.classList.add('scrolled');
+            else navbar.classList.remove('scrolled');
+        });
+
+        // Mobile Menu
+        const mobileBtn = document.getElementById('mobileBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('active'));
+        function closeMenu() { mobileMenu.classList.remove('active'); }
+
+        // Slideshow Logic
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+        let current = 0;
+        let slideInterval;
+
+        function showSlide(i) {
+            slides.forEach(s => s.classList.remove('active'));
+            dots.forEach(d => d.classList.remove('active'));
+            slides[i].classList.add('active');
+            dots[i].classList.add('active');
+            current = i;
+        }
+
+        function nextSlide() {
+            showSlide((current + 1) % slides.length);
+        }
+
+        function startSlideshow() {
+            slideInterval = setInterval(nextSlide, 5000);
+        }
+
+        // Initialize
+        startSlideshow();
+
+        dots.forEach(d => d.addEventListener('click', (e) => {
+            clearInterval(slideInterval);
+            showSlide(parseInt(e.target.dataset.index));
+            startSlideshow();
+        }));
+
+        // Reveal on Scroll
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('active'); });
+        }, { threshold: 0.1 });
+        reveals.forEach(el => observer.observe(el));
+
+        // Form Submission
+        document.getElementById('regForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            document.getElementById('msg').style.display = 'block';
+            e.target.reset();
+            setTimeout(() => document.getElementById('msg').style.display = 'none', 6000);
+        });
+    </script>
+</body>
+</html>
